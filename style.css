@@ -1,0 +1,329 @@
+/* --- СВЕТЛАЯ НЕО-ПАЛИТРА И ПЕРЕМЕННЫЕ --- */
+:root {
+    --bg-color: #f4f6f9;
+    --panel-bg: rgba(255, 255, 255, 0.85);
+    --border-color: rgba(15, 23, 42, 0.08);
+    --text-color: #1e293b;
+    --text-muted: #64748b;
+    --accent-blue: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 12px 20px rgba(0, 0, 0, 0.05);
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Roboto, sans-serif; 
+}
+
+body { 
+    background-color: var(--bg-color); 
+    color: var(--text-color); 
+    overflow-x: hidden; 
+    min-height: 100vh; 
+}
+
+/* --- ЖИВОЙ ЗАДНИЙ ФОН --- */
+.bg-particles { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    z-index: -1; 
+    pointer-events: none; 
+    background: radial-gradient(circle at 10% 20%, rgba(2, 132, 199, 0.06) 0%, transparent 40%); 
+}
+
+/* --- ИНТЕРАКТИВНЫЙ КУРСОР (ИСПРАВЛЕН КЛИК) --- */
+.custom-cursor { 
+    width: 20px; 
+    height: 20px; 
+    border: 2px solid #1e293b; 
+    border-radius: 50%; 
+    position: fixed; 
+    transform: translate(-50%, -50%); 
+    pointer-events: none; /* Важно: пропускает клики сквозь себя */
+    z-index: 9999; 
+    mix-blend-mode: difference; 
+}
+
+/* --- ШАПКА САЙТА (СТЕКЛЯННЫЙ ЭФФЕКТ) --- */
+header { 
+    position: fixed; 
+    top: 0; 
+    width: 100%; 
+    padding: 15px 40px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px); 
+    background: rgba(244, 246, 249, 0.8); 
+    border-bottom: 1px solid var(--border-color); 
+    z-index: 100; 
+}
+
+.logo { 
+    font-size: 20px; 
+    font-weight: 800; 
+    color: #0284c7; 
+    letter-spacing: 0.5px; 
+}
+
+/* --- ОСНОВНОЙ КОНТЕНТ --- */
+main { 
+    padding: 120px 20px 60px; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 60px; 
+}
+
+.hero { 
+    text-align: center; 
+    margin-bottom: 20px; 
+}
+
+.hero h1 { 
+    font-size: 2.8rem; 
+    margin-bottom: 15px; 
+    font-weight: 800; 
+    color: #0f172a; 
+}
+
+.hero p { 
+    font-size: 1.1rem; 
+    color: var(--text-muted); 
+    max-width: 700px; 
+    margin: 0 auto 30px; 
+}
+
+/* --- КНОПКИ --- */
+.btn-container { 
+    display: flex; 
+    gap: 12px; 
+    justify-content: center; 
+}
+
+.btn { 
+    padding: 12px 24px; 
+    border-radius: 8px; 
+    font-weight: 600; 
+    font-size: 0.9rem; 
+    cursor: pointer; 
+    transition: all 0.2s; 
+    text-decoration: none; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; 
+    border: none; 
+}
+
+.btn-primary { 
+    background: #0f172a; 
+    color: #fff; 
+}
+
+.btn-primary:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+}
+
+.btn-secondary { 
+    background: #fff; 
+    color: var(--text-color); 
+    border: 1px solid var(--border-color); 
+    box-shadow: var(--shadow-sm); 
+}
+
+.btn-secondary:hover { 
+    background: #f8fafc; 
+    transform: translateY(-2px); 
+}
+
+.btn-admin { 
+    background: #dc2626; 
+    color: #fff; 
+    display: none; /* Управляется через JS */
+}
+
+/* --- СТРУКТУРА БЛОКОВ И КАРТОЧЕК --- */
+.section-title { 
+    font-size: 1.8rem; 
+    font-weight: 700; 
+    margin-bottom: 25px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    border-bottom: 2px solid rgba(2, 132, 199, 0.2); 
+    padding-bottom: 10px; 
+}
+
+.grid-sections { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 25px; 
+    margin-bottom: 20px; 
+}
+
+.card { 
+    background: var(--panel-bg); 
+    border: 1px solid var(--border-color); 
+    border-radius: 16px; 
+    padding: 25px; 
+    position: relative; 
+    box-shadow: var(--shadow-sm); 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    transition: transform 0.3s, box-shadow 0.3s; 
+}
+
+.card:hover { 
+    transform: translateY(-3px); 
+    box-shadow: var(--shadow-md); 
+}
+
+.card h3 { 
+    font-size: 1.25rem; 
+    color: #0f172a; 
+}
+
+.card p { 
+    color: var(--text-muted); 
+    font-size: 0.95rem; 
+    line-height: 1.5; 
+    flex-grow: 1; 
+}
+
+.card-date { 
+    font-size: 0.8rem; 
+    color: #0284c7; 
+    font-weight: 600; 
+    text-transform: uppercase; 
+}
+
+/* Кнопка удаления для админа */
+.btn-delete { 
+    position: absolute; 
+    top: 15px; 
+    right: 15px; 
+    background: #fee2e2; 
+    color: #ef4444; 
+    border: none; 
+    width: 28px; 
+    height: 28px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    display: none; /* Управляется через JS */
+    align-items: center; 
+    justify-content: center; 
+    font-size: 0.85rem; 
+    transition: background 0.2s; 
+}
+
+.btn-delete:hover { 
+    background: #fca5a5; 
+}
+
+/* --- МОДАЛЬНЫЕ ОКНА И ФОРМЫ СВЯЗИ --- */
+.modal-overlay { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(15, 23, 42, 0.3); 
+    backdrop-filter: blur(8px); 
+    z-index: 1000; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 0.3s ease; 
+}
+
+/* Класс-активатор окна */
+.modal-overlay.active { 
+    opacity: 1; 
+    pointer-events: auto; 
+}
+
+.modal-window { 
+    background: #fff; 
+    padding: 30px; 
+    border-radius: 16px; 
+    max-width: 450px; 
+    width: 90%; 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+    position: relative; 
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-window {
+    transform: scale(1);
+}
+
+.modal-close { 
+    position: absolute; 
+    top: 20px; 
+    right: 20px; 
+    background: #f1f5f9; 
+    border: none; 
+    width: 30px; 
+    height: 30px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+.login-form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+    margin-top: 15px; 
+}
+
+.login-form input, .login-form textarea { 
+    padding: 12px; 
+    border-radius: 8px; 
+    border: 1px solid rgba(15, 23, 42, 0.15); 
+    font-size: 0.95rem; 
+    outline: none; 
+    width: 100%; 
+}
+
+.login-form input:focus, .login-form textarea:focus { 
+    border-color: #0284c7; 
+}
+
+.error-msg { 
+    color: #ef4444; 
+    font-size: 0.85rem; 
+    display: none; 
+}
+
+@media (max-width: 768px) { 
+    header { padding: 15px 20px; } 
+    .hero h1 { font-size: 2rem; } 
+    .custom-cursor { display: none; } 
+}
+/* --- СТИЛИ ДЛЯ КОНСТРУКТОРА ОПРОСОВ И БЛОКИРОВОК --- */
+.poll-box.voted .poll-option { cursor: default; }
+.poll-box.voted .poll-option:hover { background: #f8fafc; border-color: var(--border-color); }
+.poll-option.user-selected { border-color: #22c55e !important; background: #f0fdf4 !important; }
+.poll-type-badge { font-size: 0.75rem; background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 4px; font-weight: 600; margin-left: 10px; text-transform: uppercase; }
+.admin-poll-ctrl { margin-top: 15px; display: flex; gap: 10px; justify-content: flex-end; }
+.poll-constructor-form { display: flex; flex-direction: column; gap: 12px; }
+.poll-constructor-form label { font-size: 0.9rem; font-weight: 600; color: var(--text-color); margin-top: 5px; }
+.poll-constructor-form .checkbox-row { display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; }
+.poll-constructor-form .checkbox-row input { width: auto; margin-right: 5px; }
+.btn-add-opt { background: #f1f5f9; color: #475569; padding: 6px 12px; font-size: 0.8rem; border-radius: 6px; border: 1px dashed #cbd5e1; cursor: pointer; transition: all 0.2s; align-self: flex-start; }
+.btn-add-opt:hover { background: #e2e8f0; }

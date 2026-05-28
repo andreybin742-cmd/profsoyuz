@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профсоюз Дирекции связи</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body>
+
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="bg-particles"></div>
+
+    <header>
+        <div class="logo"><i class="fa-solid fa-users-rectangle"></i> ПРОФСОЮЗ ДИРЕКЦИИ СВЯЗИ</div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-admin" id="adminIndicator" onclick="logoutAdmin()" style="background:#b91c1c; display:none;"><i class="fa-solid fa-user-gear"></i> Выйти из Админа</button>
+            <button class="btn btn-secondary" id="loginBtn" onclick="openModal('authModal')">Войти</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Первичная профсоюзная организация</h1>
+            <p>Официальный информационный ресурс ППО Дирекции связи. Актуальная информация о событиях, путевках и организационных мероприятиях для всех сотрудников.</p>
+            <div class="btn-container">
+    <!-- Кнопка скрыта по умолчанию (через style="display:none;") и появится только после авторизации -->
+    <button class="btn btn-primary" id="secretZoneBtn" onclick="goToSecretZone()" style="display:none;"><i class="fa-solid fa-key"></i> Закрытый раздел ППО</button>
+    <button class="btn btn-secondary btn-admin" id="addBlockBtn" onclick="openModal('addBlockModal')" style="display:none;"><i class="fa-solid fa-folder-plus"></i> Создать новый блок</button>
+</div>
+        </section>
+        <div id="dynamicContainer"></div>
+    </main>
+
+    <!-- МОДАЛКА: ВХОД -->
+    <div class="modal-overlay" id="authModal" onclick="closeModal('authModal')">
+        <div class="modal-window" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal('authModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h2>Авторизация</h2>
+            <div class="login-form">
+                <input type="text" id="username" placeholder="Логин">
+                <input type="password" id="password" placeholder="Пароль">
+                <div class="error-msg" id="authError">Неверный логин или пароль</div>
+                <button class="btn btn-primary" onclick="processLogin()" style="justify-content:center;">Войти</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА: ДОБАВЛЕНИЕ ЗАПИСИ -->
+    <div class="modal-overlay" id="addRecordModal" onclick="closeModal('addRecordModal')">
+        <div class="modal-window" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal('addRecordModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h2 id="recordModalTitle">Добавить запись</h2>
+            <div class="login-form">
+                <input type="text" id="recTitle" placeholder="Заголовок/Тема">
+                <input type="text" id="recDate" placeholder="Дата или Срок">
+                <textarea id="recText" placeholder="Описание..." rows="4"></textarea>
+                <input type="hidden" id="targetBlockId">
+                <button class="btn btn-primary" onclick="saveNewRecord()" style="justify-content:center;">Опубликовать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА: НОВЫЙ БЛОК -->
+    <div class="modal-overlay" id="addBlockModal" onclick="closeModal('addBlockModal')">
+        <div class="modal-window" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal('addBlockModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h2>Создать новый информационный раздел</h2>
+            <div class="login-form">
+                <input type="text" id="newBlockTitle" placeholder="Название раздела">
+                <button class="btn btn-primary" onclick="saveNewBlock()" style="justify-content:center;">Создать раздел</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДКЛЮЧЕНИЕ СКРИПТА ИЗ ОТДЕЛЬНОГО ФАЙЛА -->
+    <script src="main.js"></script>
+</body>
+</html>
