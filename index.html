@@ -2,79 +2,663 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Профсоюз Дирекции связи</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8e0 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2c1810;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #8b1e1e, #b33a3a);
+            border-radius: 30px;
+            padding: 20px 30px;
+            margin-bottom: 25px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 5px 20px rgba(139,30,30,0.2);
+        }
+        .header h1 {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .login-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.5);
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .login-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .user-info {
+            background: rgba(255,255,255,0.15);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logout-btn {
+            background: rgba(0,0,0,0.3);
+            border: none;
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+            background: white;
+            padding: 8px;
+            border-radius: 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .nav-tab {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            background: transparent;
+            color: #6b4c3a;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .nav-tab:hover {
+            background: rgba(139,30,30,0.1);
+            color: #8b1e1e;
+        }
+        .nav-tab.active {
+            background: #8b1e1e;
+            color: white;
+            box-shadow: 0 3px 10px rgba(139,30,30,0.3);
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid #f0d8cc;
+        }
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #8b1e1e;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0d8cc;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .event-card {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            border-left: 4px solid #8b1e1e;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .event-date {
+            color: #8b1e1e;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .event-title {
+            font-size: 17px;
+            font-weight: bold;
+            margin: 10px 0 8px;
+            color: #8b1e1e;
+        }
+
+        .admin-panel {
+            background: #fef0cc;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-left: 4px solid #8b1e1e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .admin-btn {
+            background: #8b1e1e;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .admin-btn:hover {
+            background: #b33a3a;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 450px;
+            width: 90%;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+        }
+
+        .page { display: none; }
+        .page.active { display: block; }
+        .secret-only { display: none; }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-size: 11px;
+        }
+    </style>
 </head>
 <body>
 
-    <div class="custom-cursor" id="cursor"></div>
-    <div class="bg-particles"></div>
-
-    <header>
-        <div class="logo"><i class="fa-solid fa-users-rectangle"></i> ПРОФСОЮЗ ДИРЕКЦИИ СВЯЗИ</div>
-        <div style="display: flex; gap: 10px;">
-            <button class="btn btn-admin" id="adminIndicator" onclick="logoutAdmin()" style="background:#b91c1c; display:none;"><i class="fa-solid fa-user-gear"></i> Выйти из Админа</button>
-            <button class="btn btn-secondary" id="loginBtn" onclick="openModal('authModal')">Войти</button>
+<div class="container">
+    <div class="header">
+        <h1>🚂 Профсоюз Дирекции связи</h1>
+        <div id="authSection">
+            <button class="login-btn" onclick="showLoginModal()">🔐 Вход</button>
         </div>
-    </header>
+    </div>
 
-    <main>
-        <section class="hero">
-            <h1>Первичная профсоюзная организация</h1>
-            <p>Официальный информационный ресурс ППО Дирекции связи. Актуальная информация о событиях, путевках и организационных мероприятиях для всех сотрудников.</p>
-            <div class="btn-container">
-    <!-- Кнопка скрыта по умолчанию (через style="display:none;") и появится только после авторизации -->
-    <button class="btn btn-primary" id="secretZoneBtn" onclick="goToSecretZone()" style="display:none;"><i class="fa-solid fa-key"></i> Закрытый раздел ППО</button>
-    <button class="btn btn-secondary btn-admin" id="addBlockBtn" onclick="openModal('addBlockModal')" style="display:none;"><i class="fa-solid fa-folder-plus"></i> Создать новый блок</button>
+    <div class="nav-tabs">
+        <button class="nav-tab active" data-page="news">📰 Новости</button>
+        <button class="nav-tab" data-page="events">🎉 Мероприятия</button>
+        <button class="nav-tab" data-page="vouchers">🏖️ Путевки</button>
+        <button class="nav-tab secret-only" data-page="secret" id="secretTab" style="display:none;">🔒 Закрытый раздел</button>
+    </div>
+
+    <div id="newsPage" class="page active">
+        <div class="admin-panel secret-only" id="newsAdminPanel" style="display:none;">
+            <span>📝 Управление новостями</span>
+            <button class="admin-btn" onclick="openNewsModal()">+ Добавить новость</button>
+        </div>
+        <div id="newsList" class="events-grid"></div>
+    </div>
+
+    <div id="eventsPage" class="page">
+        <div class="admin-panel secret-only" id="eventsAdminPanel" style="display:none;">
+            <span>🎉 Управление мероприятиями</span>
+            <button class="admin-btn" onclick="openEventModal()">+ Добавить мероприятие</button>
+        </div>
+        <div id="eventsList" class="events-grid"></div>
+    </div>
+
+    <div id="vouchersPage" class="page">
+        <div class="admin-panel secret-only" id="vouchersAdminPanel" style="display:none;">
+            <span>🏖️ Управление путевками</span>
+            <button class="admin-btn" onclick="openVoucherModal()">+ Добавить путевку</button>
+        </div>
+        <div id="vouchersList" class="events-grid"></div>
+    </div>
+
+    <div id="secretPage" class="page">
+        <div class="admin-panel">
+            <span>🔒 Закрытый раздел ППО</span>
+            <button class="admin-btn" onclick="openSecretBlockModal()">+ Создать раздел</button>
+        </div>
+        <div id="secretContainer"></div>
+    </div>
+
+    <footer>© 2025 Профсоюз Дирекции связи | Роспрофжел</footer>
 </div>
-        </section>
-        <div id="dynamicContainer"></div>
-    </main>
 
-    <!-- МОДАЛКА: ВХОД -->
-    <div class="modal-overlay" id="authModal" onclick="closeModal('authModal')">
-        <div class="modal-window" onclick="event.stopPropagation()">
-            <button class="modal-close" onclick="closeModal('authModal')"><i class="fa-solid fa-xmark"></i></button>
-            <h2>Авторизация</h2>
-            <div class="login-form">
-                <input type="text" id="username" placeholder="Логин">
-                <input type="password" id="password" placeholder="Пароль">
-                <div class="error-msg" id="authError">Неверный логин или пароль</div>
-                <button class="btn btn-primary" onclick="processLogin()" style="justify-content:center;">Войти</button>
-            </div>
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>🔐 Вход в систему</h3>
+            <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
         </div>
-    </div>
-
-    <!-- МОДАЛКА: ДОБАВЛЕНИЕ ЗАПИСИ -->
-    <div class="modal-overlay" id="addRecordModal" onclick="closeModal('addRecordModal')">
-        <div class="modal-window" onclick="event.stopPropagation()">
-            <button class="modal-close" onclick="closeModal('addRecordModal')"><i class="fa-solid fa-xmark"></i></button>
-            <h2 id="recordModalTitle">Добавить запись</h2>
-            <div class="login-form">
-                <input type="text" id="recTitle" placeholder="Заголовок/Тема">
-                <input type="text" id="recDate" placeholder="Дата или Срок">
-                <textarea id="recText" placeholder="Описание..." rows="4"></textarea>
-                <input type="hidden" id="targetBlockId">
-                <button class="btn btn-primary" onclick="saveNewRecord()" style="justify-content:center;">Опубликовать</button>
-            </div>
+        <div class="form-group">
+            <label>Логин</label>
+            <input type="text" id="loginUser" placeholder="Логин">
         </div>
-    </div>
-
-    <!-- МОДАЛКА: НОВЫЙ БЛОК -->
-    <div class="modal-overlay" id="addBlockModal" onclick="closeModal('addBlockModal')">
-        <div class="modal-window" onclick="event.stopPropagation()">
-            <button class="modal-close" onclick="closeModal('addBlockModal')"><i class="fa-solid fa-xmark"></i></button>
-            <h2>Создать новый информационный раздел</h2>
-            <div class="login-form">
-                <input type="text" id="newBlockTitle" placeholder="Название раздела">
-                <button class="btn btn-primary" onclick="saveNewBlock()" style="justify-content:center;">Создать раздел</button>
-            </div>
+        <div class="form-group">
+            <label>Пароль</label>
+            <input type="password" id="loginPass" placeholder="Пароль">
         </div>
+        <button class="admin-btn" style="width:100%" onclick="doLogin()">Войти</button>
     </div>
+</div>
 
-    <!-- ПОДКЛЮЧЕНИЕ СКРИПТА ИЗ ОТДЕЛЬНОГО ФАЙЛА -->
-    <script src="main.js"></script>
+<div id="addModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Добавить</h3>
+            <button class="close-modal" onclick="closeModal('addModal')">&times;</button>
+        </div>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+<script>
+    // ========== ВСТАВЬТЕ ВАШИ ДАННЫЕ ИЗ FIREBASE СЮДА ==========
+    const firebaseConfig = {
+        apiKey: "AIzaSyB5fUylC5-wFABnj8EO5rufwUiNCOMFDwM",
+  authDomain: "profsoyuz-portal.firebaseapp.com",
+  projectId: "profsoyuz-portal",
+  storageBucket: "profsoyuz-portal.firebasestorage.app",
+  messagingSenderId: "92987466150",
+  appId: "1:92987466150:web:619860dba648b973562f67",
+  measurementId: "G-79LV1HS861"
+};
+    // ============================================================
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // Данные для входа
+    const USERS = {
+        'НСЭ': '66',
+        'ЦТУ': '10',
+        'НСТ': '10',
+        'НСАО': '11',
+        'НСК': '40',
+        'НСТ1': '26',
+        'НСФЭ': '45',
+        'НСДР': '13'
+    };
+    const ADMIN = 'НСЭ';
+
+    let currentUser = null;
+    let isAdmin = false;
+
+    // Загружаем публичные данные
+    loadNews();
+    loadEvents();
+    loadVouchers();
+    loadSecretBlocks();
+
+    function showLoginModal() { document.getElementById('loginModal').classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    async function doLogin() {
+        const login = document.getElementById('loginUser').value.trim();
+        const pass = document.getElementById('loginPass').value.trim();
+        
+        if (USERS[login] && USERS[login] === pass) {
+            currentUser = login;
+            isAdmin = (login === ADMIN);
+            
+            document.getElementById('authSection').innerHTML = `
+                <div class="user-info">
+                    👤 ${currentUser} ${isAdmin ? '(Админ)' : ''}
+                    <button class="logout-btn" onclick="logout()">Выйти</button>
+                </div>
+            `;
+            
+            document.querySelectorAll('.secret-only').forEach(el => el.style.display = 'block');
+            document.getElementById('secretTab').style.display = 'block';
+            
+            closeModal('loginModal');
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+            alert('Добро пожаловать, ' + currentUser);
+        } else {
+            alert('Неверный логин или пароль');
+        }
+    }
+
+    async function logout() {
+        currentUser = null;
+        isAdmin = false;
+        document.getElementById('authSection').innerHTML = '<button class="login-btn" onclick="showLoginModal()">🔐 Вход</button>';
+        document.querySelectorAll('.secret-only').forEach(el => el.style.display = 'none');
+        document.getElementById('secretTab').style.display = 'none';
+        document.querySelector('.nav-tab[data-page="news"]').click();
+        alert('Вы вышли из системы');
+    }
+
+    // ========== ПУБЛИЧНЫЕ ДАННЫЕ ==========
+    async function loadNews() {
+        try {
+            const snapshot = await db.collection('publicNews').orderBy('timestamp', 'desc').get();
+            const container = document.getElementById('newsList');
+            if (snapshot.empty) { container.innerHTML = '<div class="empty-message">📭 Новостей пока нет</div>'; return; }
+            container.innerHTML = '';
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                container.innerHTML += `
+                    <div class="event-card">
+                        <div class="event-date">📅 ${new Date(data.timestamp).toLocaleDateString()}</div>
+                        <div class="event-title">${escapeHtml(data.title)}</div>
+                        <div>${escapeHtml(data.text)}</div>
+                    </div>
+                `;
+            });
+        } catch(e) { console.error(e); }
+    }
+
+    async function loadEvents() {
+        try {
+            const snapshot = await db.collection('publicEvents').orderBy('date', 'asc').get();
+            const container = document.getElementById('eventsList');
+            if (snapshot.empty) { container.innerHTML = '<div class="empty-message">🎉 Мероприятий пока нет</div>'; return; }
+            container.innerHTML = '';
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                container.innerHTML += `
+                    <div class="event-card">
+                        <div class="event-date">📅 ${data.date}</div>
+                        <div class="event-title">${escapeHtml(data.title)}</div>
+                        <div>📍 ${escapeHtml(data.place)}</div>
+                        <div>${escapeHtml(data.desc)}</div>
+                    </div>
+                `;
+            });
+        } catch(e) { console.error(e); }
+    }
+
+    async function loadVouchers() {
+        try {
+            const snapshot = await db.collection('publicVouchers').orderBy('timestamp', 'desc').get();
+            const container = document.getElementById('vouchersList');
+            if (snapshot.empty) { container.innerHTML = '<div class="empty-message">🏖️ Путевок пока нет</div>'; return; }
+            container.innerHTML = '';
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                container.innerHTML += `
+                    <div class="event-card">
+                        <div class="event-date">🏖️ ${data.type || 'Путевка'}</div>
+                        <div class="event-title">${escapeHtml(data.title)}</div>
+                        <div>📍 ${escapeHtml(data.place)}</div>
+                        <div>📅 ${data.dates || ''}</div>
+                        <div>💰 ${data.price || ''}</div>
+                    </div>
+                `;
+            });
+        } catch(e) { console.error(e); }
+    }
+
+    // ========== ЗАКРЫТЫЙ РАЗДЕЛ ==========
+    async function loadSecretBlocks() {
+        try {
+            const snapshot = await db.collection('secretBlocks').orderBy('timestamp', 'desc').get();
+            const container = document.getElementById('secretContainer');
+            if (snapshot.empty) { 
+                container.innerHTML = '<div class="empty-message">🔒 Закрытых разделов пока нет</div>'; 
+                return;
+            }
+            container.innerHTML = '';
+            for (const doc of snapshot.docs) {
+                const block = doc.data();
+                const recordsSnap = await db.collection('secretRecords').where('blockId', '==', doc.id).orderBy('timestamp', 'desc').get();
+                let recordsHtml = '';
+                recordsSnap.forEach(rec => {
+                    const r = rec.data();
+                    recordsHtml += `
+                        <div class="card" style="margin-bottom:15px">
+                            <div class="event-title">${escapeHtml(r.title)}</div>
+                            <div class="event-date">${r.date || ''}</div>
+                            <div>${escapeHtml(r.text)}</div>
+                            ${currentUser ? `<div style="margin-top:10px"><button class="admin-btn" onclick="deleteSecretRecord('${rec.id}')" style="background:#dc2626; padding:4px 12px; font-size:12px;">🗑️ Удалить</button></div>` : ''}
+                        </div>
+                    `;
+                });
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-title" style="display:flex; justify-content:space-between;">
+                            <span>🔒 ${escapeHtml(block.title)}</span>
+                            ${currentUser ? `<button class="admin-btn" onclick="openAddSecretRecordModal('${doc.id}')" style="background:#00b894;">+ Добавить запись</button>` : ''}
+                        </div>
+                        ${recordsHtml || '<div class="empty-message" style="padding:20px">📭 Нет записей</div>'}
+                        ${currentUser ? `<div><button class="admin-btn" onclick="deleteSecretBlock('${doc.id}')" style="background:#dc2626; margin-top:10px;">🗑️ Удалить раздел</button></div>` : ''}
+                    </div>
+                `;
+            }
+        } catch(e) { console.error(e); }
+    }
+
+    // ========== АДМИН-ФУНКЦИИ ==========
+    function openNewsModal() {
+        if (!currentUser) return;
+        document.getElementById('modalTitle').innerHTML = '➕ Добавить новость';
+        document.getElementById('modalBody').innerHTML = `
+            <div class="form-group"><label>Заголовок</label><input type="text" id="newsTitle"></div>
+            <div class="form-group"><label>Текст</label><textarea id="newsText" rows="4"></textarea></div>
+            <button class="admin-btn" onclick="saveNews()">Сохранить</button>
+        `;
+        document.getElementById('addModal').classList.add('active');
+    }
+
+    async function saveNews() {
+        const title = document.getElementById('newsTitle')?.value;
+        const text = document.getElementById('newsText')?.value;
+        if (!title) return;
+        await db.collection('publicNews').add({ title, text, timestamp: Date.now() });
+        closeModal('addModal');
+        loadNews();
+    }
+
+    function openEventModal() {
+        if (!currentUser) return;
+        document.getElementById('modalTitle').innerHTML = '➕ Добавить мероприятие';
+        document.getElementById('modalBody').innerHTML = `
+            <div class="form-group"><label>Название</label><input type="text" id="eventTitle"></div>
+            <div class="form-group"><label>Дата</label><input type="date" id="eventDate"></div>
+            <div class="form-group"><label>Место</label><input type="text" id="eventPlace"></div>
+            <div class="form-group"><label>Описание</label><textarea id="eventDesc" rows="3"></textarea></div>
+            <button class="admin-btn" onclick="saveEvent()">Сохранить</button>
+        `;
+        document.getElementById('addModal').classList.add('active');
+    }
+
+    async function saveEvent() {
+        const title = document.getElementById('eventTitle')?.value;
+        const date = document.getElementById('eventDate')?.value;
+        const place = document.getElementById('eventPlace')?.value;
+        const desc = document.getElementById('eventDesc')?.value;
+        if (!title) return;
+        await db.collection('publicEvents').add({ title, date, place, desc });
+        closeModal('addModal');
+        loadEvents();
+    }
+
+    function openVoucherModal() {
+        if (!currentUser) return;
+        document.getElementById('modalTitle').innerHTML = '➕ Добавить путевку';
+        document.getElementById('modalBody').innerHTML = `
+            <div class="form-group"><label>Название</label><input type="text" id="voucherTitle"></div>
+            <div class="form-group"><label>Тип</label><input type="text" id="voucherType"></div>
+            <div class="form-group"><label>Место</label><input type="text" id="voucherPlace"></div>
+            <div class="form-group"><label>Даты</label><input type="text" id="voucherDates"></div>
+            <div class="form-group"><label>Стоимость</label><input type="text" id="voucherPrice"></div>
+            <button class="admin-btn" onclick="saveVoucher()">Сохранить</button>
+        `;
+        document.getElementById('addModal').classList.add('active');
+    }
+
+    async function saveVoucher() {
+        const title = document.getElementById('voucherTitle')?.value;
+        if (!title) return;
+        await db.collection('publicVouchers').add({ 
+            title, 
+            type: document.getElementById('voucherType')?.value,
+            place: document.getElementById('voucherPlace')?.value,
+            dates: document.getElementById('voucherDates')?.value,
+            price: document.getElementById('voucherPrice')?.value,
+            timestamp: Date.now()
+        });
+        closeModal('addModal');
+        loadVouchers();
+    }
+
+    function openSecretBlockModal() {
+        if (!currentUser) return;
+        document.getElementById('modalTitle').innerHTML = '➕ Создать закрытый раздел';
+        document.getElementById('modalBody').innerHTML = `
+            <div class="form-group"><label>Название раздела</label><input type="text" id="blockTitle"></div>
+            <button class="admin-btn" onclick="saveSecretBlock()">Создать</button>
+        `;
+        document.getElementById('addModal').classList.add('active');
+    }
+
+    async function saveSecretBlock() {
+        const title = document.getElementById('blockTitle')?.value;
+        if (!title) return;
+        await db.collection('secretBlocks').add({ title, timestamp: Date.now() });
+        closeModal('addModal');
+        loadSecretBlocks();
+    }
+
+    async function deleteSecretBlock(id) {
+        if (confirm('Удалить раздел и все записи в нём?')) {
+            const records = await db.collection('secretRecords').where('blockId', '==', id).get();
+            records.forEach(doc => db.collection('secretRecords').doc(doc.id).delete());
+            await db.collection('secretBlocks').doc(id).delete();
+            loadSecretBlocks();
+        }
+    }
+
+    function openAddSecretRecordModal(blockId) {
+        if (!currentUser) return;
+        document.getElementById('modalTitle').innerHTML = '➕ Добавить запись';
+        document.getElementById('modalBody').innerHTML = `
+            <input type="hidden" id="currentBlockId" value="${blockId}">
+            <div class="form-group"><label>Заголовок</label><input type="text" id="recordTitle"></div>
+            <div class="form-group"><label>Дата/Сумма</label><input type="text" id="recordDate"></div>
+            <div class="form-group"><label>Описание</label><textarea id="recordText" rows="4"></textarea></div>
+            <button class="admin-btn" onclick="saveSecretRecord()">Сохранить</button>
+        `;
+        document.getElementById('addModal').classList.add('active');
+    }
+
+    async function saveSecretRecord() {
+        const blockId = document.getElementById('currentBlockId')?.value;
+        const title = document.getElementById('recordTitle')?.value;
+        const date = document.getElementById('recordDate')?.value;
+        const text = document.getElementById('recordText')?.value;
+        if (!title || !text) return;
+        await db.collection('secretRecords').add({ blockId, title, date, text, timestamp: Date.now() });
+        closeModal('addModal');
+        loadSecretBlocks();
+    }
+
+    async function deleteSecretRecord(id) {
+        if (confirm('Удалить запись?')) {
+            await db.collection('secretRecords').doc(id).delete();
+            loadSecretBlocks();
+        }
+    }
+
+    // Навигация
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`${tab.dataset.page}Page`).classList.add('active');
+        });
+    });
+
+    function escapeHtml(text) { if (!text) return ''; return text.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m])); }
+
+    window.showLoginModal = showLoginModal;
+    window.closeModal = closeModal;
+    window.doLogin = doLogin;
+    window.logout = logout;
+    window.openNewsModal = openNewsModal;
+    window.saveNews = saveNews;
+    window.openEventModal = openEventModal;
+    window.saveEvent = saveEvent;
+    window.openVoucherModal = openVoucherModal;
+    window.saveVoucher = saveVoucher;
+    window.openSecretBlockModal = openSecretBlockModal;
+    window.saveSecretBlock = saveSecretBlock;
+    window.deleteSecretBlock = deleteSecretBlock;
+    window.openAddSecretRecordModal = openAddSecretRecordModal;
+    window.saveSecretRecord = saveSecretRecord;
+    window.deleteSecretRecord = deleteSecretRecord;
+</script>
 </body>
 </html>
